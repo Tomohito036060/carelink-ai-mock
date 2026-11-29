@@ -2230,5 +2230,47 @@
         fab.addEventListener('click', function() { hint.style.display = 'none'; clearInterval(watcher); });
     })();
     </script>
+    <style>
+        #cl-step2-arrow { position: fixed; z-index: 10006; display: none; flex-direction: column; align-items: center; pointer-events: none; transform: translate(-50%, -100%); animation: cl-arrow-float 1.1s ease-in-out infinite; }
+        #cl-step2-arrow .cl-step2-label { background: #e11d48; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45); white-space: nowrap; margin-bottom: -2px; }
+    </style>
+    <script>
+    (function() {
+        var tooltip = document.getElementById('guide-tooltip');
+        var textInput = document.getElementById('text-input');
+        var aiBtn = document.getElementById('ai-btn');
+        if (!textInput || !aiBtn) return;
+        var arrow = document.createElement('div');
+        arrow.id = 'cl-step2-arrow';
+        arrow.innerHTML = '<div class="cl-step2-label">ここをクリック</div><svg width="30" height="30" viewBox="0 0 24 24" fill="#e11d48" stroke="#ffffff" stroke-width="1" style="paint-order:stroke fill" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2z"/></svg>';
+        document.body.appendChild(arrow);
+        var active = false;
+        var done = false;
+        aiBtn.addEventListener('click', function() { done = true; arrow.style.display = 'none'; });
+        function follow() {
+            var r = aiBtn.getBoundingClientRect();
+            arrow.style.left = (r.left + r.width / 2) + 'px';
+            arrow.style.top = (r.top - 8) + 'px';
+        }
+        setInterval(function() {
+            if (done) return;
+            var tourVisible = tooltip && getComputedStyle(tooltip).display !== 'none';
+            var hasText = textInput.value.trim().length > 0 && !aiBtn.disabled;
+            if (tourVisible || !hasText) {
+                if (active) { active = false; arrow.style.display = 'none'; }
+                return;
+            }
+            if (!active) {
+                active = true;
+                document.querySelectorAll('.cl-next-target').forEach(function(el) { el.classList.remove('cl-next-target'); });
+                arrow.style.display = 'flex';
+                aiBtn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                setTimeout(follow, 350);
+            } else {
+                follow();
+            }
+        }, 200);
+    })();
+    </script>
 </body>
 </html>
