@@ -220,13 +220,7 @@
 
     <div class="ad-container">
 
-        <div class="ad-top-bar">
-            <div class="ad-label">
-                <div class="ad-dot"></div>
-                広告 / ADVERTISEMENT
-            </div>
-            <div style="font-size:11px;color:#374151;">CareLink AI スポンサード</div>
-        </div>
+        
 
         <div class="ad-main">
             <div class="ad-content">
@@ -273,17 +267,15 @@
             </div>
         </div>
 
+        
+
+        
+
         <div class="progress-wrap">
-            <div class="progress-label">この広告を視聴すると計画書を閲覧できます</div>
             <div class="progress-bar-wrap">
                 <div class="progress-bar" id="progress-bar"></div>
             </div>
             <div class="progress-timer" id="progress-timer">5秒</div>
-        </div>
-
-        <div class="ad-note">
-            ※ 広告はCareLink AIシステムの利用料として表示されます<br>
-            <span class="upgrade-link" onclick="alert('有料プラン登録画面へ遷移します（モック）')">有料プランに登録</span>すると広告なしで無制限に閲覧できます
         </div>
 
     </div>
@@ -310,7 +302,6 @@
                 clearInterval(interval);
                 counter.textContent = 'スキップ可能';
                 skipBtn.classList.add('active');
-                skipBtn.textContent = 'スキップ →';
                 setTimeout(() => { window.location.href = 'jigyosho_dashboard.html'; }, 1000);
             }
         }, 1000);
