@@ -886,6 +886,34 @@
             color: white; border: none; border-radius: 10px; font-size: 13px; font-weight: 700;
             cursor: pointer; font-family: inherit;
         }
+    .patient-avatar, .persona-avatar, .profile-avatar, .summary-avatar { overflow: hidden; }
+        .avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        </style>
+
+    <style>
+        /* ガイドボタン（使い方を見る）の虹色グラデーション枠（流れるアニメーション） */
+        .guide-fab::before, #welcome-modal .btn--primary::before {
+            content: ''; position: absolute; inset: -4px; border-radius: 999px; padding: 3px;
+            background: linear-gradient(90deg, #ff004c, #ff8a00, #ffee00, #00c853, #00b0ff, #7a00ff, #ff004c);
+            background-size: 300% 100%;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: cl-rainbow-flow 2.8s linear infinite;
+            pointer-events: none;
+        }
+        #welcome-modal .btn--primary { position: relative; }
+        @keyframes cl-rainbow-flow { 0% { background-position: 0% 0; } 100% { background-position: 300% 0; } }
+        /* ガイド最終ステップで「次の画面」ボタンを虹色の枠で光らせる */
+        .cl-next-target { position: relative !important; box-shadow: 0 0 0 3px rgba(255, 0, 76, 0.45), 0 0 20px 5px rgba(255, 0, 76, 0.30) !important; }
+        .cl-next-target::after {
+            content: ''; position: absolute; inset: -8px; border-radius: 16px; padding: 3px;
+            background: linear-gradient(90deg, #ff004c, #ff8a00, #ffee00, #00c853, #00b0ff, #7a00ff, #ff004c);
+            background-size: 300% 100%;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: cl-rainbow-flow 2.8s linear infinite;
+            pointer-events: none; z-index: 60;
+        }
     </style>
 </head>
 <body>
@@ -903,7 +931,7 @@
     <!-- 送信確認モーダル -->
     <div class="modal-overlay" id="send-modal">
         <div class="modal-card">
-            <div class="modal-icon">📨</div>
+            <div class="modal-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
             <div class="modal-title">以下の内容で送信しますか？</div>
             <div class="modal-list" id="modal-list"></div>
             <div class="modal-desc">送信後の取り消しはできません。<br>内容をご確認のうえ送信してください。</div>
@@ -917,7 +945,7 @@
     <!-- 送信完了モーダル -->
     <div class="modal-overlay" id="complete-modal">
         <div class="modal-card" style="text-align:center;">
-            <div class="modal-icon modal-icon-success">✅</div>
+            <div class="modal-icon modal-icon-success"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
             <div class="modal-title">送信が完了しました</div>
             <div class="modal-desc">
                 選択した事業所へ計画書・第4表を送信しました。<br>
@@ -944,7 +972,7 @@
     <!-- ログアウト確認モーダル -->
     <div class="logout-modal-overlay" id="logout-modal">
         <div class="logout-modal-card">
-            <div class="logout-modal-icon">🚪</div>
+            <div class="logout-modal-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
             <div class="logout-modal-title">ログアウトしますか？</div>
             <div class="logout-modal-desc">
                 現在の作業内容は保存されません。<br>
@@ -964,7 +992,7 @@
         <div class="preview-modal-card">
             <div class="preview-modal-head pmh-hk">
                 <div class="preview-modal-head-left">
-                    <div class="preview-modal-icon">🏠</div>
+                    <div class="preview-modal-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
                     <div>
                         <div class="preview-modal-title">訪問介護計画書（プレビュー）</div>
                         <div class="preview-modal-subtitle">〇〇訪問介護ステーションに送信される内容です</div>
@@ -981,7 +1009,7 @@
                     <div class="pm-info-cell"><div class="pm-info-label">要介護度</div><div class="pm-info-value">要介護２</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">生年月日</div><div class="pm-info-value">昭和15年4月5日</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">担当ケアマネ</div><div class="pm-info-value">山田 太郎</div></div>
-                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和6年6月15日</div></div>
+                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和8年12月10日</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">対象サービス</div><div class="pm-info-value">訪問介護</div></div>
                 </div>
 
@@ -1021,7 +1049,7 @@
         <div class="preview-modal-card">
             <div class="preview-modal-head pmh-hn">
                 <div class="preview-modal-head-left">
-                    <div class="preview-modal-icon">🏥</div>
+                    <div class="preview-modal-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
                     <div>
                         <div class="preview-modal-title">訪問看護計画書（プレビュー）</div>
                         <div class="preview-modal-subtitle">〇〇訪問看護ステーションに送信される内容です</div>
@@ -1037,9 +1065,9 @@
                     <div class="pm-info-cell"><div class="pm-info-label">利用者氏名</div><div class="pm-info-value">田中 よし子</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">要介護度</div><div class="pm-info-value">要介護２</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">担当ケアマネ</div><div class="pm-info-value">山田 太郎</div></div>
-                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和6年6月15日</div></div>
+                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和8年12月10日</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">対象サービス</div><div class="pm-info-value">訪問看護</div></div>
-                    <div class="pm-info-cell"><div class="pm-info-label">指示期間</div><div class="pm-info-value">R6.6.1〜R6.11.30</div></div>
+                    <div class="pm-info-cell"><div class="pm-info-label">指示期間</div><div class="pm-info-value">R8.12.1〜R9.5.31</div></div>
                 </div>
 
                 <div class="pm-section-label blue">看護・ケアの目標</div>
@@ -1076,7 +1104,7 @@
         <div class="preview-modal-card">
             <div class="preview-modal-head pmh-day">
                 <div class="preview-modal-head-left">
-                    <div class="preview-modal-icon">🌸</div>
+                    <div class="preview-modal-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg></div>
                     <div>
                         <div class="preview-modal-title">通所介護計画書（プレビュー）</div>
                         <div class="preview-modal-subtitle">〇〇デイサービスセンターに送信される内容です</div>
@@ -1092,7 +1120,7 @@
                     <div class="pm-info-cell"><div class="pm-info-label">利用者氏名</div><div class="pm-info-value">田中 よし子</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">要介護度</div><div class="pm-info-value">要介護２</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">担当ケアマネ</div><div class="pm-info-value">山田 太郎</div></div>
-                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和6年6月15日</div></div>
+                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和8年12月10日</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">対象サービス</div><div class="pm-info-value">通所介護</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">利用曜日</div><div class="pm-info-value">火・金（予定）</div></div>
                 </div>
@@ -1128,7 +1156,7 @@
         <div class="preview-modal-card">
             <div class="preview-modal-head pmh-fw">
                 <div class="preview-modal-head-left">
-                    <div class="preview-modal-icon">♿</div>
+                    <div class="preview-modal-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="13" cy="4.2" r="1.9" fill="currentColor" stroke="none"/><path d="M13 8v5h5l2.2 5.2"/><path d="M13 10.8h4.6"/><path d="M16.9 18.4a5.4 5.4 0 1 1-6.7-6.7"/></svg></div>
                     <div>
                         <div class="preview-modal-title">福祉用具貸与計画書（プレビュー）</div>
                         <div class="preview-modal-subtitle">〇〇福祉用具事業所に送信される内容です</div>
@@ -1144,9 +1172,9 @@
                     <div class="pm-info-cell"><div class="pm-info-label">利用者氏名</div><div class="pm-info-value">田中 よし子</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">要介護度</div><div class="pm-info-value">要介護２</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">担当ケアマネ</div><div class="pm-info-value">山田 太郎</div></div>
-                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和6年6月15日</div></div>
+                    <div class="pm-info-cell"><div class="pm-info-label">計画作成日</div><div class="pm-info-value">令和8年12月10日</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">対象サービス</div><div class="pm-info-value">福祉用具貸与</div></div>
-                    <div class="pm-info-cell"><div class="pm-info-label">貸与開始日</div><div class="pm-info-value">令和6年4月1日</div></div>
+                    <div class="pm-info-cell"><div class="pm-info-label">貸与開始日</div><div class="pm-info-value">令和8年4月1日</div></div>
                 </div>
 
                 <div class="pm-section-label purple">貸与品目</div>
@@ -1177,13 +1205,13 @@
     </div>
 
     <!-- ===================== -->
-    <!-- 第4表プレビューモーダル（編集可能） -->
+    <!-- 第4表プレビューモーダル（確認用） -->
     <!-- ===================== -->
     <div class="preview-modal-overlay" id="preview-table4-modal">
         <div class="preview-modal-card">
             <div class="preview-modal-head pmh-table4">
                 <div class="preview-modal-head-left">
-                    <div class="preview-modal-icon">📄</div>
+                    <div class="preview-modal-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
                     <div>
                         <div class="preview-modal-title">第4表（担当者会議要点）プレビュー</div>
                         <div class="preview-modal-subtitle">全事業所に共通で送信される内容です</div>
@@ -1195,13 +1223,11 @@
             </div>
             <div class="preview-modal-body">
 
-                <div class="edit-mode-banner" id="edit-mode-banner">
-                    ✏️ 編集モード中です。各項目をクリックして内容を書き換えられます。
-                </div>
+                
 
                 <div class="pm-info-grid">
                     <div class="pm-info-cell"><div class="pm-info-label">利用者氏名</div><div class="pm-info-value">田中 よし子</div></div>
-                    <div class="pm-info-cell"><div class="pm-info-label">開催日時</div><div class="pm-info-value t4-editable" contenteditable="false">令和6年6月15日 14:00</div></div>
+                    <div class="pm-info-cell"><div class="pm-info-label">開催日時</div><div class="pm-info-value t4-editable" contenteditable="false">令和8年12月10日 14:00</div></div>
                     <div class="pm-info-cell"><div class="pm-info-label">場所</div><div class="pm-info-value t4-editable" contenteditable="false">田中様 自宅</div></div>
                 </div>
 
@@ -1229,13 +1255,11 @@
                 <div class="pm-section-label purple">残された課題（今後の検討事項）</div>
                 <div class="pm-text-block t4-editable" contenteditable="false">・骨粗鬆症の進行に伴い、福祉用具の見直しが必要となる可能性がある
 ・認知機能の軽度低下があるため、内服自己管理への移行は慎重に検討が必要
-・次回担当者会議は令和6年9月を予定（日程は後日調整）</div>
+・次回担当者会議は令和9年3月を予定（日程は後日調整）</div>
 
             </div>
             <div class="preview-modal-footer footer-split">
-                <button class="btn-edit-table4" id="btn-edit-table4" onclick="toggleEditTable4()">
-                    ✏️ 編集する
-                </button>
+                
                 <button class="btn-preview-close-footer" onclick="closePreview('preview-table4-modal')">閉じる</button>
             </div>
         </div>
@@ -1279,9 +1303,9 @@
 
         <!-- 利用者サマリー -->
         <div class="user-summary">
-            <div class="summary-avatar">👵</div>
+            <div class="summary-avatar"><img class="avatar-img" src="img/avatar_woman.png" alt=""></div>
             <div class="summary-info">
-                <div class="summary-name">田中 よし子 様（84歳・要介護2）</div>
+                <div class="summary-name">田中 よし子 様（86歳・要介護2）</div>
                 <div class="summary-tags">
                     <span class="summary-tag">脳梗塞後遺症</span>
                     <span class="summary-tag">骨粗鬆症</span>
@@ -1293,15 +1317,7 @@
             </div>
         </div>
 
-        <!-- 凡例 -->
-        <div class="legend-card">
-            <div class="legend-title">閲覧回数について</div>
-            <div class="legend-items">
-                <div class="legend-item"><span class="legend-badge badge-free">1/1</span><span class="legend-text">無課金（あと1回閲覧可）</span></div>
-                <div class="legend-item"><span class="legend-badge badge-zero">0/1</span><span class="legend-text">無課金（閲覧済み・制限到達）</span></div>
-                <div class="legend-item"><span class="legend-badge badge-unlim">∞</span><span class="legend-text">課金済み・同法人・むすぼな導入（無制限）</span></div>
-            </div>
-        </div>
+        
 
         <!-- ======================= -->
         <!-- 文字起こし情報カード     -->
@@ -1309,16 +1325,13 @@
         <div class="transcript-card">
             <div class="transcript-header">
                 <div class="transcript-header-left">
-                    <div class="transcript-header-icon">📋</div>
+                    <div class="transcript-header-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
                     <div>
                         <div class="transcript-header-title">文字起こし生データ</div>
                         <div class="transcript-header-sub">AIで要約していない元の議事録情報</div>
                     </div>
                 </div>
-                <div class="free-tag">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    無料プランでも利用可
-                </div>
+                
             </div>
 
             <div class="transcript-body">
@@ -1349,7 +1362,7 @@
         <!-- ======================= -->
         <div class="preview-card">
             <div class="preview-header">
-                <div class="preview-header-icon">👁️</div>
+                <div class="preview-header-icon"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
                 <div>
                     <div class="preview-header-title">送信内容プレビュー</div>
                     <div class="preview-header-sub">各事業所に送られる計画書・第4表の内容を確認できます</div>
@@ -1360,7 +1373,7 @@
                 <div class="preview-section-label">事業所別 計画書（閲覧専用）</div>
                 <div class="preview-btn-grid">
                     <button class="btn-preview" onclick="openPreview('preview-plan-hk-modal')">
-                        <div class="btn-preview-icon bp-hk">🏠</div>
+                        <div class="btn-preview-icon bp-hk"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
                         <div class="btn-preview-text">
                             <div class="btn-preview-title">訪問介護計画書</div>
                             <div class="btn-preview-sub">〇〇訪問介護ステーション向け</div>
@@ -1368,7 +1381,7 @@
                         <svg class="btn-preview-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                     <button class="btn-preview" onclick="openPreview('preview-plan-hn-modal')">
-                        <div class="btn-preview-icon bp-hn">🏥</div>
+                        <div class="btn-preview-icon bp-hn"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
                         <div class="btn-preview-text">
                             <div class="btn-preview-title">訪問看護計画書</div>
                             <div class="btn-preview-sub">〇〇訪問看護ステーション向け</div>
@@ -1376,7 +1389,7 @@
                         <svg class="btn-preview-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                     <button class="btn-preview" onclick="openPreview('preview-plan-day-modal')">
-                        <div class="btn-preview-icon bp-day">🌸</div>
+                        <div class="btn-preview-icon bp-day"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg></div>
                         <div class="btn-preview-text">
                             <div class="btn-preview-title">通所介護計画書</div>
                             <div class="btn-preview-sub">〇〇デイサービスセンター向け</div>
@@ -1384,7 +1397,7 @@
                         <svg class="btn-preview-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                     <button class="btn-preview" onclick="openPreview('preview-plan-fw-modal')">
-                        <div class="btn-preview-icon bp-fw">♿</div>
+                        <div class="btn-preview-icon bp-fw"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="13" cy="4.2" r="1.9" fill="currentColor" stroke="none"/><path d="M13 8v5h5l2.2 5.2"/><path d="M13 10.8h4.6"/><path d="M16.9 18.4a5.4 5.4 0 1 1-6.7-6.7"/></svg></div>
                         <div class="btn-preview-text">
                             <div class="btn-preview-title">福祉用具貸与計画書</div>
                             <div class="btn-preview-sub">〇〇福祉用具事業所向け</div>
@@ -1393,9 +1406,9 @@
                     </button>
                 </div>
 
-                <div class="preview-section-label">担当者会議の記録（全事業所共通・編集可）</div>
+                <div class="preview-section-label">担当者会議の記録（全事業所共通）</div>
                 <button class="btn-preview-table4" onclick="openPreview('preview-table4-modal')">
-                    📄 第4表（担当者会議要点）を確認・編集する
+                    <svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 第4表（担当者会議要点）を確認する
                 </button>
 
             </div>
@@ -1413,9 +1426,9 @@
         <div class="jigyosho-grid">
 
             <div class="jigyosho-card" id="card-hk">
-                <div class="view-badge vb-free"><span>1/1</span><span class="badge-sub">閲覧可</span></div>
+                
                 <div class="card-top">
-                    <div class="card-icon icon-hk">🏠</div>
+                    <div class="card-icon icon-hk"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
                     <div class="card-info">
                         <div class="card-name">〇〇訪問介護ステーション</div>
                         <div class="card-type">訪問介護</div>
@@ -1423,22 +1436,22 @@
                     </div>
                 </div>
                 <button class="card-plan-link" onclick="openPreview('preview-plan-hk-modal')">
-                    📋 この事業所の計画書を確認する →
+                    <svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> この事業所の計画書を確認する →
                 </button>
                 <div class="send-content">
                     <div class="send-content-label">送信内容を選択</div>
                     <div class="send-toggles">
-                        <button class="send-toggle" id="t-hk-plan" onclick="setSend('hk','plan')">📋 計画書</button>
-                        <button class="send-toggle" id="t-hk-table4" onclick="setSend('hk','table4')">📄 要点</button>
-                        <button class="send-toggle" id="t-hk-both" onclick="setSend('hk','both')">✅ 両方</button>
+                        <button class="send-toggle" id="t-hk-plan" onclick="setSend('hk','plan')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 計画書</button>
+                        <button class="send-toggle" id="t-hk-table4" onclick="setSend('hk','table4')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 要点</button>
+                        <button class="send-toggle" id="t-hk-both" onclick="setSend('hk','both')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> 両方</button>
                     </div>
                 </div>
             </div>
 
             <div class="jigyosho-card" id="card-hn">
-                <div class="view-badge vb-zero"><span>0/1</span><span class="badge-sub">閲覧済</span></div>
+                
                 <div class="card-top">
-                    <div class="card-icon icon-hn">🏥</div>
+                    <div class="card-icon icon-hn"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
                     <div class="card-info">
                         <div class="card-name">〇〇訪問看護ステーション</div>
                         <div class="card-type">訪問看護</div>
@@ -1446,22 +1459,22 @@
                     </div>
                 </div>
                 <button class="card-plan-link" onclick="openPreview('preview-plan-hn-modal')">
-                    📋 この事業所の計画書を確認する →
+                    <svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> この事業所の計画書を確認する →
                 </button>
                 <div class="send-content">
                     <div class="send-content-label">送信内容を選択</div>
                     <div class="send-toggles">
-                        <button class="send-toggle" id="t-hn-plan" onclick="setSend('hn','plan')">📋 計画書</button>
-                        <button class="send-toggle" id="t-hn-table4" onclick="setSend('hn','table4')">📄 要点</button>
-                        <button class="send-toggle" id="t-hn-both" onclick="setSend('hn','both')">✅ 両方</button>
+                        <button class="send-toggle" id="t-hn-plan" onclick="setSend('hn','plan')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 計画書</button>
+                        <button class="send-toggle" id="t-hn-table4" onclick="setSend('hn','table4')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 要点</button>
+                        <button class="send-toggle" id="t-hn-both" onclick="setSend('hn','both')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> 両方</button>
                     </div>
                 </div>
             </div>
 
             <div class="jigyosho-card" id="card-day">
-                <div class="view-badge vb-unlim"><span>∞</span><span class="badge-sub">無制限</span></div>
+                
                 <div class="card-top">
-                    <div class="card-icon icon-day">🌸</div>
+                    <div class="card-icon icon-day"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg></div>
                     <div class="card-info">
                         <div class="card-name">〇〇デイサービスセンター</div>
                         <div class="card-type">通所介護</div>
@@ -1469,22 +1482,22 @@
                     </div>
                 </div>
                 <button class="card-plan-link" onclick="openPreview('preview-plan-day-modal')">
-                    📋 この事業所の計画書を確認する →
+                    <svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> この事業所の計画書を確認する →
                 </button>
                 <div class="send-content">
                     <div class="send-content-label">送信内容を選択</div>
                     <div class="send-toggles">
-                        <button class="send-toggle" id="t-day-plan" onclick="setSend('day','plan')">📋 計画書</button>
-                        <button class="send-toggle" id="t-day-table4" onclick="setSend('day','table4')">📄 要点</button>
-                        <button class="send-toggle" id="t-day-both" onclick="setSend('day','both')">✅ 両方</button>
+                        <button class="send-toggle" id="t-day-plan" onclick="setSend('day','plan')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 計画書</button>
+                        <button class="send-toggle" id="t-day-table4" onclick="setSend('day','table4')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 要点</button>
+                        <button class="send-toggle" id="t-day-both" onclick="setSend('day','both')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> 両方</button>
                     </div>
                 </div>
             </div>
 
             <div class="jigyosho-card" id="card-fw">
-                <div class="view-badge vb-unlim"><span>∞</span><span class="badge-sub">無制限</span></div>
+                
                 <div class="card-top">
-                    <div class="card-icon icon-fw">♿</div>
+                    <div class="card-icon icon-fw"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="13" cy="4.2" r="1.9" fill="currentColor" stroke="none"/><path d="M13 8v5h5l2.2 5.2"/><path d="M13 10.8h4.6"/><path d="M16.9 18.4a5.4 5.4 0 1 1-6.7-6.7"/></svg></div>
                     <div class="card-info">
                         <div class="card-name">〇〇福祉用具事業所</div>
                         <div class="card-type">福祉用具貸与</div>
@@ -1492,14 +1505,14 @@
                     </div>
                 </div>
                 <button class="card-plan-link" onclick="openPreview('preview-plan-fw-modal')">
-                    📋 この事業所の計画書を確認する →
+                    <svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> この事業所の計画書を確認する →
                 </button>
                 <div class="send-content">
                     <div class="send-content-label">送信内容を選択</div>
                     <div class="send-toggles">
-                        <button class="send-toggle" id="t-fw-plan" onclick="setSend('fw','plan')">📋 計画書</button>
-                        <button class="send-toggle" id="t-fw-table4" onclick="setSend('fw','table4')">📄 要点</button>
-                        <button class="send-toggle" id="t-fw-both" onclick="setSend('fw','both')">✅ 両方</button>
+                        <button class="send-toggle" id="t-fw-plan" onclick="setSend('fw','plan')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 計画書</button>
+                        <button class="send-toggle" id="t-fw-table4" onclick="setSend('fw','table4')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 要点</button>
+                        <button class="send-toggle" id="t-fw-both" onclick="setSend('fw','both')"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> 両方</button>
                     </div>
                 </div>
             </div>
@@ -1513,7 +1526,7 @@
                 <span class="sel-count" id="sel-count">0件</span>
             </div>
             <div class="chip-list" id="chip-list">
-                <div class="empty-msg">⬆️ 事業所と送信内容を選択してください</div>
+                <div class="empty-msg"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg> 事業所と送信内容を選択してください</div>
             </div>
             <button class="btn-send" id="btn-send" disabled onclick="openModal()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -1551,16 +1564,16 @@
         const state = { hk: null, hn: null, day: null, fw: null };
 
         const names = {
-            hk:  { name: '〇〇訪問介護ステーション', icon: '🏠' },
-            hn:  { name: '〇〇訪問看護ステーション', icon: '🏥' },
-            day: { name: '〇〇デイサービスセンター', icon: '🌸' },
-            fw:  { name: '〇〇福祉用具事業所',       icon: '♿' }
+            hk:  { name: '〇〇訪問介護ステーション', icon: '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>' },
+            hn:  { name: '〇〇訪問看護ステーション', icon: '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>' },
+            day: { name: '〇〇デイサービスセンター', icon: '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg>' },
+            fw:  { name: '〇〇福祉用具事業所',       icon: '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><circle cx="13" cy="4.2" r="1.9" fill="currentColor" stroke="none"/><path d="M13 8v5h5l2.2 5.2"/><path d="M13 10.8h4.6"/><path d="M16.9 18.4a5.4 5.4 0 1 1-6.7-6.7"/></svg>' }
         };
 
         const labels = {
-            plan:   '📋 計画書',
-            table4: '📄 要点',
-            both:   '📋 計画書＋📄 要点'
+            plan:   '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 計画書',
+            table4: '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 要点',
+            both:   '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 計画書＋<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 要点'
         };
 
         /* ======================= */
@@ -1596,14 +1609,14 @@
             const banner = document.getElementById('edit-mode-banner');
 
             if (table4EditMode) {
-                btn.innerHTML = '💾 保存する';
+                btn.innerHTML = '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> 保存する';
                 btn.classList.add('editing');
                 banner.classList.add('show');
             } else {
-                btn.innerHTML = '✏️ 編集する';
+                btn.innerHTML = '<svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 編集する';
                 btn.classList.remove('editing');
                 banner.classList.remove('show');
-                showToast('💾 第4表の内容を保存しました');
+                showToast('第4表の内容を保存しました');
             }
         }
 
@@ -1618,7 +1631,7 @@
                 btn.innerHTML = `
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     コピーしました！`;
-                showToast('✅ 文字起こしデータをコピーしました');
+                showToast('文字起こしデータをコピーしました');
                 setTimeout(() => {
                     btn.classList.remove('copied');
                     btn.innerHTML = `
@@ -1629,7 +1642,7 @@
                 const ta = document.getElementById('transcript-text');
                 ta.select();
                 document.execCommand('copy');
-                showToast('✅ コピーしました');
+                showToast('コピーしました');
             });
         }
 
@@ -1639,17 +1652,17 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = '文字起こし_田中よし子_令和6年6月15日.txt';
+            a.download = '文字起こし_田中よし子_令和8年12月10日.txt';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('📥 TXTファイルをダウンロードしました');
+            showToast('TXTファイルをダウンロードしました');
         }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-msg').textContent = msg.replace(/<[^>]*>/g, '');
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 2800);
         }
@@ -1685,7 +1698,7 @@
 
             const list = document.getElementById('chip-list');
             if (selected.length === 0) {
-                list.innerHTML = '<div class="empty-msg">⬆️ 事業所と送信内容を選択してください</div>';
+                list.innerHTML = '<div class="empty-msg"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg> 事業所と送信内容を選択してください</div>';
                 return;
             }
 
@@ -1717,8 +1730,8 @@
                 item.innerHTML = `
                     <div class="modal-item-name">${names[id].icon} ${names[id].name}</div>
                     <div class="modal-item-tags">
-                        ${isPlan   ? '<span class="modal-tag tag-plan">📋 計画書</span>'  : ''}
-                        ${isTable4 ? '<span class="modal-tag tag-table4">📄 要点</span>' : ''}
+                        ${isPlan   ? '<span class="modal-tag tag-plan"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> 計画書</span>'  : ''}
+                        ${isTable4 ? '<span class="modal-tag tag-table4"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.22em" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg> 要点</span>' : ''}
                     </div>`;
                 list.appendChild(item);
             });
@@ -1755,19 +1768,20 @@
                 target: '.preview-card',
                 position: 'bottom',
                 title: '② 送信前に内容をプレビュー',
-                text: '各事業所に送られる計画書と、全事業所共通の第4表の内容を送信前に確認できます。第4表はここから編集も可能です。'
+                text: '各事業所に送られる計画書と、全事業所共通の第4表の内容を送信前に確認できます。'
             },
             {
                 target: '.jigyosho-grid',
                 position: 'top',
                 title: '③ 事業所ごとに送信内容を選択',
-                text: '各事業所カードで「計画書のみ／要点のみ／両方」を選びます。選んだ事業所はカードがハイライトされます。'
+                text: '最初から全ての事業所が選択されています。送らない事業所は、選ばれている内容ボタンをもう一度押すと解除できます。事業所ごとに「計画書のみ／要点のみ／両方」も選べます。'
             },
             {
-                target: '.send-summary',
+                target: '#btn-send',
                 position: 'top',
-                title: '④ 選択内容を確認して送信',
-                text: '選択した内容がチップで一覧表示されます。問題なければ下のボタンで送信しましょう。'
+                title: '④ 次の画面へ進むには',
+                text: '説明は以上です。送信するには、虹色に光っている「選択した事業所へ送信する」ボタンをクリックしてください。',
+                final: true
             }
         ];
 
@@ -1775,6 +1789,7 @@
         let currentGuideIndex = -1;
 
         function startGuide() {
+            document.querySelectorAll('.cl-next-target').forEach(el => el.classList.remove('cl-next-target'));
             guideActive = true;
             currentGuideIndex = -1;
             document.getElementById('guide-fab').style.display = 'none';
@@ -1796,6 +1811,11 @@
                 return;
             }
 
+                        document.querySelectorAll('.cl-next-target').forEach(el => el.classList.remove('cl-next-target'));
+            if (step.final) {
+                target.classList.add('cl-next-target');
+                target.addEventListener('click', () => target.classList.remove('cl-next-target'), { once: true });
+            }
             document.getElementById('guide-highlight').style.display = 'block';
             document.getElementById('guide-tooltip').style.display = 'block';
             document.getElementById('guide-arrow').style.display = 'block';
@@ -1949,6 +1969,76 @@
         function doLogout() {
             window.location.href = 'login.html';
         }
+    </script>
+    <style>
+        #cl-click-arrow { position: fixed; z-index: 10005; display: none; flex-direction: column; align-items: center; pointer-events: none; transform: translate(-50%, -100%); animation: cl-arrow-float 1.1s ease-in-out infinite; }
+        #cl-click-arrow .cl-click-label { background: #e11d48; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45); white-space: nowrap; margin-bottom: -2px; }
+        @keyframes cl-arrow-float { 0%, 100% { transform: translate(-50%, -100%); } 50% { transform: translate(-50%, calc(-100% + 9px)); } }
+    </style>
+    <script>
+    (function() {
+        var arrow = document.createElement('div');
+        arrow.id = 'cl-click-arrow';
+        arrow.innerHTML = '<div class="cl-click-label">ここをクリック</div><svg width="30" height="30" viewBox="0 0 24 24" fill="#e11d48" stroke="#ffffff" stroke-width="1" style="paint-order:stroke fill" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2z"/></svg>';
+        document.body.appendChild(arrow);
+        var timer = null;
+        function follow() {
+            var t = document.querySelector('.cl-next-target');
+            if (!t) { hide(); return; }
+            var r = t.getBoundingClientRect();
+            arrow.style.left = (r.left + r.width / 2) + 'px';
+            arrow.style.top = (r.top - 8) + 'px';
+        }
+        function show() {
+            if (timer) return;
+            arrow.style.display = 'flex';
+            follow();
+            timer = setInterval(follow, 120);
+        }
+        function hide() {
+            arrow.style.display = 'none';
+            if (timer) { clearInterval(timer); timer = null; }
+        }
+        var obs = new MutationObserver(function() {
+            if (document.querySelector('.cl-next-target')) show(); else hide();
+        });
+        obs.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+    })();
+    </script>
+    <style>
+        #cl-first-hint { position: fixed; display: flex; flex-direction: column; align-items: center; pointer-events: none; transform: translate(-50%, -100%); animation: cl-arrow-float 1.1s ease-in-out infinite; }
+        #cl-first-hint .cl-first-label { background: #e11d48; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45); white-space: nowrap; margin-bottom: -2px; }
+    </style>
+    <script>
+    (function() {
+        var fab = document.getElementById('guide-fab');
+        if (!fab) return;
+        var hint = document.createElement('div');
+        hint.id = 'cl-first-hint';
+        hint.innerHTML = '<div class="cl-first-label">最初にクリック</div><svg width="30" height="30" viewBox="0 0 24 24" fill="#e11d48" stroke="#ffffff" stroke-width="1" style="paint-order:stroke fill" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2z"/></svg>';
+        var fz = parseInt(getComputedStyle(fab).zIndex, 10);
+        hint.style.zIndex = isNaN(fz) ? 9995 : (fz + 1);
+        document.body.appendChild(hint);
+        function place() {
+            var r = fab.getBoundingClientRect();
+            hint.style.left = (r.left + r.width / 2) + 'px';
+            hint.style.top = (r.top - 6) + 'px';
+        }
+        place();
+        window.addEventListener('resize', place);
+        var watcher = setInterval(function() {
+            var tt = document.getElementById('guide-tooltip');
+            if (tt && getComputedStyle(tt).display !== 'none') {
+                hint.style.display = 'none';
+                clearInterval(watcher);
+            }
+        }, 600);
+        fab.addEventListener('click', function() { hint.style.display = 'none'; clearInterval(watcher); });
+    })();
+    </script>
+    <script>
+        // 最初から全事業所を選択した状態にする
+        window.addEventListener('load', function() { if (typeof selectAll === 'function') selectAll(); });
     </script>
 </body>
 </html>
